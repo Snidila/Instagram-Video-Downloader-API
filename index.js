@@ -23,6 +23,8 @@ app.get("/igdl", async (req, res) => {
   }
 });
 
-app.listen(port, () => {
-  console.log(`Server is running at http://localhost:${port}`);
-});
+if (require.main === module) {
+    app.listen(3000, () => console.log('Running'));
+}
+
+module.exports = app;
